@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../src/portfolio-report.php';
+
+$reportPortfolios = listReportPortfolios($pdo, (int) $_SESSION['user_id']);
 $accountLabels = [
     'TFSA' => 'Tax-Free Savings Account',
     'RRSP' => 'Registered Retirement Savings Plan',
@@ -76,6 +79,17 @@ $percent = $totalInvested > 0 ? number_format(100 * $totalFees / $totalInvested,
                 <a class="button" href="portfolio-add.php">+ Add portfolio</a>
             </div>
         </header>
+
+        <form class="report-controls account-control" action="portfolio-report.php" method="get">
+            <label for="report-portfolio">Portfolio to print</label>
+            <select id="report-portfolio" name="portfolio"<?= $reportPortfolios ? '' : ' disabled' ?>>
+                <option value="all"><?= $reportPortfolios ? 'All portfolios' : 'No portfolios yet' ?></option>
+                <?php foreach ($reportPortfolios as $portfolio): ?>
+                    <option value="<?= (int) $portfolio['id'] ?>"><?= reportEscape($portfolio['name'] . ' (' . $portfolio['account_type'] . ')') ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button class="theme-toggle glass" type="submit"<?= $reportPortfolios ? '' : ' disabled' ?>>Preview report</button>
+        </form>
 
         <section class="overview" aria-labelledby="overview-title">
             <div class="overview-art" id="overview-art" aria-hidden="true"><span></span></div>

@@ -19,7 +19,7 @@ $accountUrl = $isLoggedIn ? '/dashboard.php' : '/signup.php';
 <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
         <a href="/FeeXRay/" class="logo">
-            <img src="/assets/images/FeeXRay Logo with Gold Coin.png" alt="FeeXRay Logo">
+            <img src="/assets/images/Logo.png" alt="FeeXRay Logo">
 
         <div class="nav-links">
             <a href="#features">Features</a>

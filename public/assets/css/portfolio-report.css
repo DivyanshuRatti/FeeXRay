@@ -1,0 +1,95 @@
+:root {
+    color-scheme: light;
+    font: 16px/1.45 system-ui, sans-serif;
+    color: #172531;
+    background: #f2f4f7;
+    --quiet: #4a5968;
+    --rule: #dbe1e7;
+    --accent: #5236a4;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.1; letter-spacing: -.035em; }
+h2 { margin-bottom: .35rem; font-size: 1.125rem; line-height: 1.25; }
+
+.report-actions, .report { width: min(58rem, calc(100% - 2rem)); margin-inline: auto; }
+.report-actions { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: 1rem 0; }
+.report-actions a { color: var(--accent); font-weight: 650; }
+.report-actions button {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: .45rem;
+    padding: .6rem .85rem;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+.report-actions :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.report {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: clamp(1rem, 4vw, 2.75rem);
+    margin-bottom: 2rem;
+    overflow-wrap: anywhere;
+}
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: .9rem;
+    margin-bottom: 1.4rem;
+}
+.eyebrow { color: var(--accent); font-size: .73rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 750; margin-bottom: .35rem; }
+.report-scope { margin-top: .35rem; color: var(--quiet); }
+.logo { width: clamp(4.25rem, 20vw, 8.5rem); height: auto; flex-shrink: 0; }
+.report > section, .charts, .empty { margin-bottom: 1.35rem; }
+.report > :last-child { margin-bottom: 0; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: .65rem 0 .4rem; }
+.metrics div { border: 1px solid var(--rule); border-top: 2px solid var(--accent); padding: .55rem .75rem; }
+.metrics dt, .note { color: var(--quiet); font-size: .8rem; }
+.metrics dd, .projection-value { font-size: 1.4rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.projection-value { color: var(--accent); }
+.empty { padding: .85rem; border: 1px dashed var(--rule); color: var(--quiet); }
+
+.charts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .8rem; }
+.chart { border: 1px solid var(--rule); padding: .8rem; }
+.pie { display: block; width: 7.5rem; max-width: 100%; height: auto; margin: .55rem auto; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: .78rem; }
+.legend li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .45rem; }
+.legend strong { font-variant-numeric: tabular-nums; }
+.line-chart { display: block; width: 100%; height: auto; margin: .35rem 0 .45rem; }
+.line-chart text { font-size: 12px; fill: #364656; }
+
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .82rem; }
+th, td { text-align: left; padding: .4rem .3rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { color: var(--quiet); border-bottom-color: #8996a4; }
+tbody th { font-weight: 650; }
+td small, th small { display: block; font-size: .74rem; font-weight: 400; color: var(--quiet); }
+.number { font-variant-numeric: tabular-nums; }
+
+@media screen and (max-width: 38rem) {
+    .charts { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr; gap: .35rem; }
+    th, td { font-size: .75rem; }
+}
+
+@page { size: letter; margin: .5in; }
+
+@media print {
+    :root { background: white; font-size: 11pt; }
+    .report-actions { display: none; }
+    .report { width: auto; margin: 0; padding: 0; border: 0; }
+    .report-header, .metrics, .chart, tr { break-inside: avoid; }
+    h2, section > .note { break-after: avoid; }
+    thead { display: table-header-group; }
+    .logo { width: 1.2in; }
+    .charts { break-inside: avoid; }
+    .pie { width: 1.18in; }
+}

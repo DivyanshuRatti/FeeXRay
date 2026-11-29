@@ -178,6 +178,9 @@ h1 { font-size: clamp(1.85rem, 3.3vw, 2.7rem); line-height: 1.13; margin-top: 5p
     padding: 6px 8px;
     max-width: 100%;
 }
+.report-controls { flex-wrap: wrap; margin-bottom: 16px; }
+.report-controls select { min-width: 0; width: min(100%, 17rem); }
+.report-controls :disabled { opacity: .6; cursor: default; }
 .account-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .account-card {
     display: grid;
