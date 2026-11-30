@@ -38,6 +38,26 @@
     max-width: 440px;
 }
 
+.forgot-link {
+    display: block;
+    width: fit-content;
+    margin: 8px 0 0 auto;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.reset-layout {
+    display: block;
+}
+
+.reset-layout h1 {
+    font-size: clamp(28px, 5vw, 35px);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
 .login-btn {
     width: 100%;
     padding: 16px;

@@ -77,6 +77,11 @@
                 </div>
             <?php endif; ?>
 
+            <?php if (!empty($_SESSION['password_reset_complete'])): ?>
+                <?php unset($_SESSION['password_reset_complete']); ?>
+                <div class="success-box" role="status">Password updated. Log in with your new password.</div>
+            <?php endif; ?>
+
             <?php if (!empty($errors)): ?>
                 <div class="error-box" role="alert">
                     <strong>Unable to log in:</strong>
@@ -114,6 +119,7 @@
                         autocomplete="current-password"
                         required
                     >
+                    <a class="forgot-link" href="/forgot-password.php">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="login-btn">
