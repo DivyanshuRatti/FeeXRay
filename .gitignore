@@ -1,6 +1,12 @@
+
 .env
+.env.*
+!.env.example
 /vendor/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.agents/
+skills-lock.json
+*.log

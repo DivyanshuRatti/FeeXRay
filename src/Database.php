@@ -1,3 +1,4 @@
+
 <?php
 
 // This file connects PHP to the MySQL database.
@@ -8,28 +9,53 @@ function getConnection()
     // Remember the connection so we only connect once per page
     static $connection = null;
 
-    // If we already connected, reuse it
+    // If we already connected, reuse the existing connection
     if ($connection !== null) {
         return $connection;
     }
 
-    // Load the settings (host, database name, user, password)
+    // Load the database settings from config.php
     $config = require __DIR__ . '/../config/config.php';
 
-    // Where the database is and which one to use
+    // Get the database host, port and name
     $host = $config['db_host'];
+    $port = $config['db_port'];
     $dbName = $config['db_name'];
-    $address = "mysql:host=$host;dbname=$dbName;charset=utf8mb4";
 
-    // Safety settings
+    // Build the database connection address
+    $address = "mysql:host=$host;port=$port;dbname=$dbName;charset=utf8mb4";
+
+    // Database safety settings
     $settings = [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,  //When something goes wrong, stop and tell me clearly.      // show clear errors
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,  // When you give me a row, label each value with its column name
-        PDO::ATTR_EMULATE_PREPARES => false,               // safer queries
+
+        // Throw an exception when a database error occurs
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+
+        // Return database rows using column names
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+
+        // Use native prepared statements for database queries
+        PDO::ATTR_EMULATE_PREPARES => false,
     ];
 
-    // Connect
-    $connection = new PDO($address, $config['db_user'], $config['db_pass'], $settings);
+    // Check if a TLS certificate has been configured
+    if (!empty($config['db_ssl_ca'])) {
 
+        // Load the certificate for a secure database connection
+        $settings[PDO::MYSQL_ATTR_SSL_CA] = $config['db_ssl_ca'];
+
+        // Verify that the database server is trusted
+        $settings[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+
+    // Connect to the database using PDO
+    $connection = new PDO(
+        $address,
+        $config['db_user'],
+        $config['db_pass'],
+        $settings
+    );
+
+    // Return the database connection
     return $connection;
 }

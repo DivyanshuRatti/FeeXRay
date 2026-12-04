@@ -18,7 +18,7 @@ $accountUrl = $isLoggedIn ? '/dashboard.php' : '/signup.php';
 
 <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
-        <a href="/FeeXRay/" class="logo">
+        <a href="index.php" class="logo">
             <img src="/assets/images/Logo.png" alt="FeeXRay Logo">
 
         <div class="nav-links">
@@ -297,7 +297,7 @@ $accountUrl = $isLoggedIn ? '/dashboard.php' : '/signup.php';
 <footer class="footer">
     <div class="footer-main">
         <div class="footer-brand">
-            <a href="/FeeXRay/public/index.php" class="logo">Fee<span>X</span>Ray</a>
+            <a href="index.php" class="logo">Fee<span>X</span>Ray</a>
             <p>Helping investors understand the true cost of investing.</p>
         </div>
 
@@ -305,7 +305,7 @@ $accountUrl = $isLoggedIn ? '/dashboard.php' : '/signup.php';
             <a href="#features">Features</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#about">About</a>
-            <a href="/FeeXRay/login.php">Login</a>
+            <a href="login.php">Login</a>
         </div>
     </div>
 
