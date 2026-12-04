@@ -1,18 +1,23 @@
 <?php
-$pageTitle = 'Add a holding';
+$editing = $holdingId !== null;
+$pageTitle = $editing ? 'Edit holding' : 'Add a holding';
 require __DIR__ . '/../portfolios/header.php';
 $portfolioId = (int) $portfolio['id'];
+$formAction = '/holding-add.php?portfolio_id=' . $portfolioId;
+if ($editing) {
+    $formAction .= '&holding_id=' . $holdingId;
+}
 ?>
 
 <main id="main" class="portfolio-main portfolio-main-narrow">
     <a class="portfolio-back" href="/portfolio-view.php?id=<?= $portfolioId ?>">Back to portfolio</a>
     <div class="portfolio-heading">
-        <h1>Add a holding</h1>
+        <h1><?= $pageTitle ?></h1>
     </div>
 
     <section class="portfolio-panel glass" aria-label="Holding details">
         <div class="holding-destination">
-            <span>Adding to</span>
+            <span><?= $editing ? 'Portfolio' : 'Adding to' ?></span>
             <strong><?= htmlspecialchars($portfolio['name']) ?></strong>
         </div>
 
@@ -24,9 +29,8 @@ $portfolioId = (int) $portfolio['id'];
             </ul>
         <?php endif; ?>
 
-        <!-- Keep the existing save route, fields and CSRF token. -->
         <form class="portfolio-form" id="holding-form" method="POST"
-            action="/holding-add.php?portfolio_id=<?= $portfolioId ?>" data-portfolio-id="<?= $portfolioId ?>">
+            action="<?= htmlspecialchars($formAction) ?>" data-portfolio-id="<?= $portfolioId ?>">
             <?php csrfField(); ?>
 
             <label for="fund_id">
@@ -64,7 +68,7 @@ $portfolioId = (int) $portfolio['id'];
             </label>
 
             <div class="portfolio-form-actions">
-                <button class="button" type="submit">Add holding</button>
+                <button class="button" type="submit"><?= $editing ? 'Save changes' : 'Add holding' ?></button>
                 <a class="portfolio-link" href="/portfolio-view.php?id=<?= $portfolioId ?>">Cancel</a>
             </div>
         </form>

@@ -19,8 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check the input
     if ($name === '') {
         $errors[] = 'Please enter your name.';
+    } elseif (!preg_match('/\A.{1,100}\z/su', $name)) {
+        $errors[] = 'Name must be 100 characters or less.';
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (strlen($email) > 255 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email.';
     }
     if (strlen($password) < 8) {

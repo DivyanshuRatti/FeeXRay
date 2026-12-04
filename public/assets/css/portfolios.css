@@ -244,6 +244,9 @@
 .portfolio-table tbody th { width: 36%; }
 .portfolio-custom { display: block; color: var(--muted); font-size: .8125rem; font-weight: 450; }
 .portfolio-footer { display: flex; justify-content: flex-end; margin-top: 16px; }
+.projection-form-title { margin: 24px 0 12px; }
+.projection-list { margin-top: 18px; }
+.projection-list .portfolio-table tbody th { width: auto; }
 
 .portfolio-delete, .portfolio-errors { color: #9b2d41; background: #fff1f3; }
 .portfolio-delete:hover { background: #fde2e7; }

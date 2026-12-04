@@ -8,7 +8,7 @@ require __DIR__ . '/header.php';
     <?php if (!empty($holdings)): ?>
         <p id="holding-success" class="holding-success glass" role="status" data-portfolio-id="<?= (int) $portfolio['id'] ?>" hidden>
             <span aria-hidden="true">✓</span>
-            <span>Holding added to <strong><?= htmlspecialchars($portfolio['name']) ?></strong>
+            <span>Holding saved to <strong><?= htmlspecialchars($portfolio['name']) ?></strong>
                 (<?= htmlspecialchars($accountLabels[$portfolio['account_type']] ?? $portfolio['account_type']) ?>).</span>
         </p>
     <?php endif; ?>
@@ -29,7 +29,10 @@ require __DIR__ . '/header.php';
     <section class="portfolio-panel glass" aria-labelledby="holdings-title">
         <div class="portfolio-section-heading">
             <h2 id="holdings-title">Holdings</h2>
-            <a class="button" href="/holding-add.php?portfolio_id=<?= (int) $portfolio['id'] ?>">Add holding</a>
+            <div class="portfolio-form-actions">
+                <a class="portfolio-secondary" href="/projections.php?portfolio_id=<?= (int) $portfolio['id'] ?>">Saved projections</a>
+                <a class="button" href="/holding-add.php?portfolio_id=<?= (int) $portfolio['id'] ?>">Add holding</a>
+            </div>
         </div>
 
         <?php if (empty($holdings)): ?>
@@ -57,11 +60,15 @@ require __DIR__ . '/header.php';
                                 <td><?= number_format($h['mer'] * 100, 2) ?>%</td>
                                 <td>$<?= number_format($h['yearly_fee'], 2) ?></td>
                                 <td>
-                                    <form method="POST" action="/holding-delete.php" onsubmit="return confirm('Delete this holding?');">
-                                        <?php csrfField(); ?>
-                                        <input type="hidden" name="id" value="<?= (int) $h['id'] ?>">
-                                        <button class="portfolio-delete" type="submit" aria-label="Delete <?= htmlspecialchars($h['name']) ?>">Delete</button>
-                                    </form>
+                                    <div class="portfolio-form-actions">
+                                        <a class="portfolio-secondary" href="/holding-add.php?portfolio_id=<?= (int) $portfolio['id'] ?>&amp;holding_id=<?= (int) $h['id'] ?>"
+                                            aria-label="Edit <?= htmlspecialchars($h['name']) ?>">Edit</a>
+                                        <form method="POST" action="/holding-delete.php" onsubmit="return confirm('Delete this holding?');">
+                                            <?php csrfField(); ?>
+                                            <input type="hidden" name="id" value="<?= (int) $h['id'] ?>">
+                                            <button class="portfolio-delete" type="submit" aria-label="Delete <?= htmlspecialchars($h['name']) ?>">Delete</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

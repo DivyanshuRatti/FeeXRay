@@ -7,6 +7,7 @@
     <meta name="description" content="Create your FeeXRay account and start understanding your investment fees.">
     <title>Create Account | FeeXRay</title>
     <link rel="stylesheet" href="/assets/css/signup.css">
+    <script src="/assets/js/signup.js" defer></script>
 </head>
 <body>
 
@@ -80,7 +81,7 @@
                 </div>
             <?php endif; ?>
 
-            <form action="/signup.php" method="POST">
+            <form id="signup-form" action="/signup.php" method="POST">
                 <?php csrfField(); ?>
                 <div class="form-group">
                     <label for="name">Full Name</label>
@@ -91,7 +92,6 @@
                         placeholder="Enter your full name"
                         value="<?= htmlspecialchars($name ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         autocomplete="name"
-                        maxlength="150"
                         required
                     >
                 </div>
@@ -118,9 +118,10 @@
                         placeholder="Create a strong password"
                         autocomplete="new-password"
                         minlength="8"
+                        aria-describedby="signup-password-rules"
                         required
                     >
-                    <small>At least 8 characters, including uppercase, lowercase and a number.</small>
+                    <small id="signup-password-rules">At least 8 characters, including uppercase, lowercase and a number.</small>
                 </div>
 
                 <div class="form-group">

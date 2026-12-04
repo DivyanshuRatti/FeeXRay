@@ -89,6 +89,7 @@ $percent = $totalInvested > 0 ? number_format(100 * $totalFees / $totalInvested,
                 <?php endforeach; ?>
             </select>
             <button class="theme-toggle glass" type="submit"<?= $reportPortfolios ? '' : ' disabled' ?>>Preview report</button>
+            <a class="theme-toggle glass" href="projections.php">Saved projections</a>
         </form>
 
         <section class="overview" aria-labelledby="overview-title">
