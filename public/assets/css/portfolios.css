@@ -157,6 +157,9 @@
 }
 .holding-destination span { color: var(--muted); font-size: .875rem; }
 .holding-destination strong { color: var(--ink); overflow-wrap: anywhere; }
+.holding-picker, .holding-picker-filters { display: grid; gap: 12px; }
+.holding-picker-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.holding-picker-status { color: var(--muted); font-size: .875rem; }
 .holding-custom-fields {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -180,6 +183,7 @@
     overflow-wrap: anywhere;
 }
 @media (max-width: 520px) {
+    .holding-picker-filters { grid-template-columns: minmax(0, 1fr); }
     .holding-custom-fields { grid-template-columns: minmax(0, 1fr); }
 }
 

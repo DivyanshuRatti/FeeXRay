@@ -44,7 +44,7 @@ if ($holdingId !== null) {
     $amount = $holding['amount'];
 }
 
-$funds = $pdo->query('SELECT id, name, mer FROM funds ORDER BY name')->fetchAll();
+$funds = $pdo->query('SELECT id, name, fund_code, provider, asset_class, mer FROM funds ORDER BY name')->fetchAll();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['csrf_token']) && !is_string($_POST['csrf_token'])) {
         http_response_code(403);

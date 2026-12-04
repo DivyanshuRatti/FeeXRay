@@ -33,13 +33,41 @@ if ($editing) {
             action="<?= htmlspecialchars($formAction) ?>" data-portfolio-id="<?= $portfolioId ?>">
             <?php csrfField(); ?>
 
+            <div id="fund-picker" class="holding-picker" hidden>
+                <label for="fund-search">Search funds
+                    <input type="search" id="fund-search" placeholder="Fund name or ticker" autocomplete="off">
+                </label>
+                <div class="holding-picker-filters">
+                    <label for="fund-provider">Provider
+                        <select id="fund-provider"><option value="">All providers</option></select>
+                    </label>
+                    <label for="fund-category">Asset class
+                        <select id="fund-category"><option value="">All asset classes</option></select>
+                    </label>
+                    <label for="fund-sort">Sort by
+                        <select id="fund-sort">
+                            <option value="name">Name (A–Z)</option>
+                            <option value="mer-asc">MER (low to high)</option>
+                            <option value="mer-desc">MER (high to low)</option>
+                        </select>
+                    </label>
+                </div>
+                <p id="fund-result-count" class="holding-picker-status" role="status"></p>
+            </div>
+
             <label for="fund_id">
                 Fund
                 <select id="fund_id" name="fund_id" required>
                     <option value="">Choose a fund</option>
                     <?php foreach ($funds as $fund): ?>
-                        <option value="<?= (int) $fund['id'] ?>" <?= (string) $choice === (string) $fund['id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($fund['name']) ?> · <?= number_format($fund['mer'] * 100, 2) ?>% MER
+                        <option value="<?= (int) $fund['id'] ?>"
+                            data-fund-name="<?= htmlspecialchars($fund['name']) ?>"
+                            data-code="<?= htmlspecialchars($fund['fund_code']) ?>"
+                            data-provider="<?= htmlspecialchars($fund['provider']) ?>"
+                            data-category="<?= htmlspecialchars($fund['asset_class'] ?? '') ?>"
+                            data-mer="<?= htmlspecialchars((string) $fund['mer']) ?>"
+                            <?= (string) $choice === (string) $fund['id'] ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($fund['fund_code']) ?> · <?= htmlspecialchars($fund['name']) ?> · <?= number_format($fund['mer'] * 100, 2) ?>% MER
                         </option>
                     <?php endforeach; ?>
                     <option value="custom" <?= $choice === 'custom' ? 'selected' : '' ?>>My fund isn’t listed</option>
